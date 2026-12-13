@@ -184,7 +184,7 @@ class Trainer:
         data_ckpt = self.data.get_checkpoint_dict()
         ckpt = {**trainer_ckpt, **data_ckpt}
         fileid = '_'.join([self.fileid, 'ckpt.pt'])
-        # [audit] atomic write (DEVIATIONS C10): a crash during torch.save left a
+        # [audit] atomic write: a crash during torch.save left a
         # truncated checkpoint on 2026-10-28; this way the previous one survives.
         ckpt_file = os.path.join(self.ckpt_path, fileid)
         tmp = ckpt_file + '.tmp'

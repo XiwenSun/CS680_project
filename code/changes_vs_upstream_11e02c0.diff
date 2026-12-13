@@ -1,4 +1,4 @@
-﻿diff --git a/main.py b/main.py
+diff --git a/main.py b/main.py
 index 5d36500..70644c5 100644
 --- a/main.py
 +++ b/main.py
@@ -24,7 +24,7 @@ index 5d36500..70644c5 100644
  parser.add_argument('--J', type=int, default=10, help='[DynamicUncertainty] sliding window size over epochs')
  parser.add_argument('--bald_k', type=int, default=5, help='[BALD] number of samples for approximate inference')
  
-+# [audit] reproducibility-study additions; see DEVIATIONS.md. Off by default,
++# [audit] reproducibility-study additions. Off by default,
 +# so the original pipeline is unchanged unless --query_pool is passed.
 +parser.add_argument('--query_pool', default=False, action='store_true',
 +    help='[audit] reuse cached query models per seed; pair runs by reseeding')
@@ -116,7 +116,7 @@ index 5d36500..70644c5 100644
              filename=log_filepath,
              encoding='utf-8',
 -            filemode='w',
-+            filemode='a',  # [audit] append, so a resumed run keeps the earlier log (DEVIATIONS C8)
++            filemode='a',  # [audit] append, so a resumed run keeps the earlier log
              level=logging.INFO)
      print(f'[logs saved to {log_filepath}]')
      logger = logging.getLogger(__name__)
@@ -155,7 +155,7 @@ index 5d36500..70644c5 100644
 -            trainer = Trainer(
 -                    model=model_query,
 +    if args.query_pool:
-+        # [audit] cached query pool + paired selection; see DEVIATIONS.md
++        # [audit] cached query pool + paired selection
 +        assert args.strategy == DATA_PRUNING and args.iterations == 1, (
 +            "--query_pool supports single-round data pruning only")
 +        assert args.scorer_name == 'Random' and args.diversifier_name == 'Auto', (
@@ -374,7 +374,7 @@ index f13c64e..fd2d721 100644
              'idxs': idxs}
  
      def save(self, path: str, filename: str):
-+        # [audit] atomic write (DEVIATIONS C9): main.py skips a run whose results
++        # [audit] atomic write: main.py skips a run whose results
 +        # file exists, so a half-written file would hide a lost run.
          dump_path_filename = os.path.join(path, filename)
 -        f = open(dump_path_filename, 'w')
@@ -403,7 +403,7 @@ index 6a38f66..2974dc6 100644
          ckpt = {**trainer_ckpt, **data_ckpt}
          fileid = '_'.join([self.fileid, 'ckpt.pt'])
 -        torch.save(ckpt, os.path.join(self.ckpt_path, fileid))
-+        # [audit] atomic write (DEVIATIONS C10): a crash during torch.save left a
++        # [audit] atomic write: a crash during torch.save left a
 +        # truncated checkpoint on 2026-10-28; this way the previous one survives.
 +        ckpt_file = os.path.join(self.ckpt_path, fileid)
 +        tmp = ckpt_file + '.tmp'

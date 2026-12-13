@@ -19,7 +19,7 @@ class Metrics:
             'idxs': idxs}
 
     def save(self, path: str, filename: str):
-        # [audit] atomic write (DEVIATIONS C9): main.py skips a run whose results
+        # [audit] atomic write: main.py skips a run whose results
         # file exists, so a half-written file would hide a lost run.
         dump_path_filename = os.path.join(path, filename)
         tmp = dump_path_filename + '.tmp'

@@ -1,4 +1,4 @@
-﻿# Auditing DRoP: supplementary material
+# Auditing DRoP: supplementary material
 
 Supplementary material for the CS680 project report *Auditing DRoP: Are Worst-Class Gains Stable and Worth the Query Cost?*
 It contains the code, configurations, seeds, raw results, query-model pools, quota vectors and the scripts that produce every table and figure in the report.
@@ -9,8 +9,8 @@ Model checkpoints (3.4 GB) are not included.
 | Path | What it is |
 |---|---|
 | `code/drop-data-pruning/` | The authors' code (https://github.com/avysogorets/drop-data-pruning, commit `11e02c0`, MIT license) with our changes. `main_original.py` is the unchanged upstream `main.py`. |
-| `code/drop-data-pruning/DEVIATIONS.md` | Every difference from the paper and from the upstream code, the environment, and everything that happened during the runs (crashes, restarts). Read this first. |
-| `code/changes_vs_upstream_11e02c0.diff` | Exact diff of the upstream files we changed (`main.py`, `metrics.py`, `trainer.py`). New files (`tools/`, `tests/`, `DEVIATIONS.md`, `main_original.py`) are included in full. |
+| Project report (submitted separately) | Experimental methodology and limitations. |
+| `code/changes_vs_upstream_11e02c0.diff` | Exact diff of the upstream files we changed (`main.py`, `metrics.py`, `trainer.py`). New files (`tools/`, `tests/`, `main_original.py`) are included in full. |
 | `code/requirements-freeze.txt` | `pip freeze` of the Python environment used for all runs. |
 | `runs/res/` | Raw results: one JSON per final training (27 files), with per-epoch train/val/test metrics, class counts, DRoP query recalls, quotas and timing. |
 | `runs/pool/` | Query-model pools, one per seed (5 query models each, 15 in total): per-epoch validation metrics and seeds of each member. |

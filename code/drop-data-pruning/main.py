@@ -92,7 +92,7 @@ parser.add_argument('--dal_lr', type=float, default=1e-2, help='[DAL] discrimina
 parser.add_argument('--J', type=int, default=10, help='[DynamicUncertainty] sliding window size over epochs')
 parser.add_argument('--bald_k', type=int, default=5, help='[BALD] number of samples for approximate inference')
 
-# [audit] reproducibility-study additions; see DEVIATIONS.md. Off by default,
+# [audit] reproducibility-study additions. Off by default,
 # so the original pipeline is unchanged unless --query_pool is passed.
 parser.add_argument('--query_pool', default=False, action='store_true',
     help='[audit] reuse cached query models per seed; pair runs by reseeding')
@@ -239,7 +239,7 @@ def main(args):
     logging.basicConfig(
             filename=log_filepath,
             encoding='utf-8',
-            filemode='a',  # [audit] append, so a resumed run keeps the earlier log (DEVIATIONS C8)
+            filemode='a',  # [audit] append, so a resumed run keeps the earlier log
             level=logging.INFO)
     print(f'[logs saved to {log_filepath}]')
     logger = logging.getLogger(__name__)
@@ -250,7 +250,7 @@ def main(args):
     metrics = Metrics()
     iter_time = 0
     if args.query_pool:
-        # [audit] cached query pool + paired selection; see DEVIATIONS.md
+        # [audit] cached query pool + paired selection
         assert args.strategy == DATA_PRUNING and args.iterations == 1, (
             "--query_pool supports single-round data pruning only")
         assert args.scorer_name == 'Random' and args.diversifier_name == 'Auto', (
