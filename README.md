@@ -8,9 +8,9 @@ Model checkpoints (3.4 GB) are not included.
 
 | Path | What it is |
 |---|---|
-| `code/drop-data-pruning/` | The authors' code (https://github.com/avysogorets/drop-data-pruning, commit `11e02c0`, MIT license) with our changes. `main_original.py` is the unchanged upstream `main.py`. |
+| `code/drop-data-pruning/` | The authors' code (https://github.com/avysogorets/drop-data-pruning, commit `11e02c0`, MIT license) with modifications for this project. `main_original.py` is the unchanged upstream `main.py`. |
 | Project report (submitted separately) | Experimental methodology and limitations. |
-| `code/changes_vs_upstream_11e02c0.diff` | Exact diff of the upstream files we changed (`main.py`, `metrics.py`, `trainer.py`). New files (`tools/`, `tests/`, `main_original.py`) are included in full. |
+| `code/changes_vs_upstream_11e02c0.diff` | Changes to the upstream implementation (`main.py`, `metrics.py`, `trainer.py`). New files (`tools/`, `tests/`, `main_original.py`) are included in full. |
 | `code/requirements-freeze.txt` | `pip freeze` of the Python environment used for all runs. |
 | `runs/res/` | Raw results: one JSON per final training (27 files), with per-epoch train/val/test metrics, class counts, DRoP query recalls, quotas and timing. |
 | `runs/pool/` | Query-model pools, one per seed (5 query models each, 15 in total): per-epoch validation metrics and seeds of each member. |
@@ -30,6 +30,19 @@ Results file names follow the upstream `get_fileid`, e.g. `2_1_1_5_Random_DRoP_V
 
 The seed-0 Random and seed-0 DRoP K = 1 runs at d = 0.5 were made in the pilot with the same configuration and were copied in, so `manifest.csv` has 25 rows for the 27 results files.
 
+## Environment setup
+
+Python 3.12 was used for the experiments.
+
+Create and activate a Python 3.12 virtual environment before installing the recorded dependencies. From the repository root:
+
+```bash
+cd code
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cu118 -r requirements-freeze.txt
+```
+
+The recorded environment uses PyTorch with CUDA 11.8. Regenerating the tables and figures from the archived results does not require retraining the models.
+
 ## Reproducing the tables and figures
 
 From the `code` folder, with the environment in `requirements-freeze.txt` (Python 3.12; numpy must stay at 1.26.4):
@@ -39,7 +52,7 @@ python -m drop-data-pruning.tools.analyze --runs ../runs
 python -m drop-data-pruning.tools.make_figures --analysis ../runs/analysis --out ../figures
 ```
 
-`analyze.py` checks every results file (complete, matches the manifest, DRoP quotas recomputed from the pool match the class counts used) and refuses to write if a check fails. Running it on this folder reproduces the CSV files in `runs/analysis/` exactly.
+`analyze.py` checks every results file (complete, matches the manifest, DRoP quotas recomputed from the pool match the class counts used) and refuses to write if a check fails. Running it on this folder regenerates the CSV files in `runs/analysis/`.
 
 Tests: `python drop-data-pruning/tests/test_analyze.py` (and `test_atomic_save.py`, `test_atomic_ckpt.py`).
 
